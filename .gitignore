@@ -1,0 +1,23 @@
+# Build artifacts
+*.o
+*.exe
+social_network
+
+# Runtime generated files
+data/network_data.txt
+data/visualization_data.txt
+data/network_graph.png
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# IDE / OS
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db

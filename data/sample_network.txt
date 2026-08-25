@@ -1,0 +1,25 @@
+# Sample Social Network Data
+# Format: USER <name> | FRIEND <user1> <user2> <weight>
+# Weight represents friendship strength (1-10 scale)
+
+USER Alice
+USER Bob
+USER Charlie
+USER Diana
+USER Eve
+USER Frank
+USER Grace
+USER Hank
+
+# Main community (5 members)
+FRIEND Alice Bob 5
+FRIEND Alice Charlie 3
+FRIEND Bob Charlie 2
+FRIEND Bob Diana 4
+FRIEND Charlie Eve 1
+FRIEND Diana Eve 6
+
+# Separate community (2 members)
+FRIEND Frank Grace 2
+
+# Hank has no friendships (isolated node / single-member community)
