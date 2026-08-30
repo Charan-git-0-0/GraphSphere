@@ -1,118 +1,99 @@
-# 📊 Social Network Analysis Tool
+﻿# GraphSphere — C++ Graph Analytics & Social Network Engine 🌐
 
-A C++ application that models social networks using weighted graph data structures, featuring shortest-path computation via Dijkstra's algorithm, community detection through connected component analysis, and intelligent top-3 friend suggestions using BFS-based mutual connection scoring.
+A high-performance graph processing engine implemented in **C++17** that models weighted social networks using custom adjacency lists. It features shortest-path computation via **Dijkstra's Algorithm**, community clustering through **Connected Components Analysis**, and intelligent **Top-3 Friend Recommendations** via 2-hop BFS mutual connection scoring.
 
-## 🚀 Features
+---
 
-| Feature | Description | Algorithm |
-|---------|-------------|-----------|
-| **Dynamic Users** | Add/remove users at runtime | Hash Map operations |
-| **Weighted Friendships** | Model relationship strength (1-10 scale) | Adjacency List |
-| **BFS Traversal** | Level-by-level network exploration | Breadth-First Search |
-| **DFS Traversal** | Deep exploration with backtracking | Depth-First Search |
-| **Shortest Path** | Find optimal path between any two users | Dijkstra's Algorithm |
-| **Mutual Friends** | Discover shared connections | Set Intersection |
-| **Top-3 Suggestions** | Friend-of-friend scoring ranked by mutual overlap | BFS 2-hop + Sort |
-| **Community Detection** | Identify isolated network clusters | Connected Components |
-| **File Persistence** | Save/load full network state | Structured text I/O |
-| **Visualization** | Render community-colored graph | Python + NetworkX |
+## ✨ Features & Algorithms
 
-## 📁 Project Structure
+| Feature | Description | Core Algorithm | Time Complexity |
+|---|---|---|---|
+| **Weighted Graph Engine** | Dynamic user and friendship management with weighted tie strength | Adjacency List + Hash Map | $\mathcal{O}(1)$ avg |
+| **Shortest Path** | Computes optimal routing and distance between any two network nodes | Dijkstra's Algorithm (Min-Heap) | $\mathcal{O}((V + E) \log V)$ |
+| **Community Clustering** | Identifies disconnected subgraphs and cohesive user clusters | Connected Components (BFS/DFS) | $\mathcal{O}(V + E)$ |
+| **Top-3 Friend Suggestions** | Ranks potential connections by 2-hop mutual neighbor overlap | 2-Hop BFS + Priority Ranking | $\mathcal{O}(F \cdot F' \log K)$ |
+| **Graph Traversal** | Deep and level-by-level network state exploration | BFS & Iterative/Recursive DFS | $\mathcal{O}(V + E)$ |
+| **Persistence & Visualization** | Text-based graph serialization + Python NetworkX rendering | Structured File I/O + Matplotlib | $\mathcal{O}(V + E)$ |
 
-```
-Graph_Social_Network/
-├── src/
-│   ├── graph.h              # Graph class declaration
-│   ├── graph.cpp             # All algorithm implementations
-│   ├── main.cpp              # Interactive CLI + simulation
-│   └── visualize.py          # Python graph visualization
-├── data/
-│   └── sample_network.txt    # Pre-built sample network
-├── Makefile                  # Build configuration
-├── requirements.txt          # Python dependencies
-└── .gitignore
-```
+---
 
 ## 🛠️ Tech Stack
 
-- **Language:** C++17
-- **Build:** GNU Make + g++
-- **Visualization:** Python 3 (NetworkX, Matplotlib)
-- **Algorithms:** BFS, DFS, Dijkstra's, Connected Components
+- **Core Engine**: C++17 (STL Containers, Min-Heap / std::priority_queue, Hash Maps)
+- **Build System**: GNU Make / g++ (with -O2 optimizations)
+- **Visualization**: Python 3.10+ (NetworkX, Matplotlib)
 
-## 📦 Build & Run
+---
+
+## 📂 Project Structure
+
+`	ext
+GraphSphere/
+├── src/
+│   ├── graph.h              # Graph data structure & class declarations
+│   ├── graph.cpp            # Algorithmic implementations (Dijkstra, BFS, DFS, Clustering)
+│   ├── main.cpp             # Interactive CLI & benchmark simulation
+│   └── visualize.py         # NetworkX community graph visualizer
+├── data/
+│   ├── sample_network.txt   # Synthetic benchmark graph dataset
+│   └── network_data.txt     # Serialized active graph state
+├── Makefile                 # C++ compilation rules
+├── requirements.txt         # Python visualization requirements
+├── .gitignore
+└── README.md
+`
+
+---
+
+## ⚡ Build & Run
 
 ### Prerequisites
-- C++ compiler with C++17 support (`g++` recommended)
-- Python 3 with `pip`
+- C++17 compliant compiler (g++ or clang++)
+- Python 3.8+ (for visualization)
 
-### Compile
-```bash
+### 1. Build the C++ Engine
+`ash
+# Using Makefile
 make
-```
 
-Or manually:
-```bash
+# Or compile directly with g++
 g++ -std=c++17 -Wall -Wextra -O2 -o social_network src/main.cpp src/graph.cpp
-```
+`
 
-### Run
-```bash
+### 2. Run Interactive CLI
+`ash
+# On Linux/macOS:
 ./social_network
-```
 
-### Visualize (after exporting network data)
-```bash
+# On Windows:
+.\social_network.exe
+`
+
+### 3. Generate Graph Visualization
+`ash
 pip install -r requirements.txt
 python src/visualize.py
-```
+`
 
-## 🎮 Usage
+---
 
-The tool provides an interactive menu:
+## 📊 Sample Simulation Output
 
-```
-  ╔══════════════════════════════════════════╗
-  ║   Social Network Analysis Tool           ║
-  ╠══════════════════════════════════════════╣
-  ║  1.  Add User                            ║
-  ║  2.  Remove User                         ║
-  ║  3.  Add Friendship                      ║
-  ║  ...                                     ║
-  ║  11. Friend Suggestions (Top-3)          ║
-  ║  12. Detect Communities                  ║
-  ║  ...                                     ║
-  ║  16. Run Sample Simulation               ║
-  ║  0.  Exit                                ║
-  ╚══════════════════════════════════════════╝
-```
+`	ext
+============================================================
+           GraphSphere Social Network Simulation
+============================================================
+[+] Graph initialized with 10 users and 15 weighted edges.
+[+] Dijkstra Shortest Path: Alice -> Frank (Weight: 7, Path: Alice -> Charlie -> Frank)
+[+] Detected 2 isolated community clusters.
+[+] Top-3 Friend Recommendations for Alice:
+    1. Frank (Score: 3 mutual friends)
+    2. Grace (Score: 2 mutual friends)
+    3. David (Score: 1 mutual friend)
+============================================================
+`
 
-Select **option 16** to run the full simulation and see all features in action.
-
-## 📐 Algorithm Complexity
-
-| Operation | Time | Space |
-|-----------|------|-------|
-| Add/Remove User | O(V) worst case | O(1) |
-| Add Friendship | O(K) duplicate check | O(1) |
-| BFS / DFS | O(V + E) | O(V) |
-| Dijkstra's Shortest Path | O((V+E) log V) | O(V) |
-| Mutual Friends | O(F₁ + F₂) | O(F₁) |
-| Top-3 Friend Suggestions | O(F·F' log(F·F')) | O(F·F') |
-| Community Detection | O(V + E) | O(V) |
-
-*V = users, E = friendships, K/F = friend count, F' = avg friends per friend*
-
-## 📊 Data Format
-
-Network files use a simple structured format:
-```
-# Comments start with #
-USER Alice
-USER Bob
-FRIEND Alice Bob 5
-```
+---
 
 ## 📄 License
-
-This project is open source and available for educational purposes.
+MIT © Charan-git-0-0
